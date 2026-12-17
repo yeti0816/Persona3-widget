@@ -17,6 +17,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.moon
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: MOON
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: "1.0"
         SWIFT_VERSION: 5.0
         TARGETED_DEVICE_FAMILY: "1,2"
     dependencies:
@@ -32,6 +34,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.moon.widget
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: MOON Widget
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: "1.0"
         SWIFT_VERSION: 5.0
         TARGETED_DEVICE_FAMILY: "1,2"
         SKIP_INSTALL: YES
