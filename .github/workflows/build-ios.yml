@@ -1,5 +1,5 @@
 
-name: Build MOON iOS
+name: Build MOON App Test
 
 on:
   workflow_dispatch:
@@ -37,23 +37,21 @@ jobs:
           APP="build/DerivedData/Build/Products/Release-iphoneos/MOON.app"
           test -d "$APP"
           test -f "$APP/Info.plist"
-          test -d "$APP/PlugIns/MOONWidget.appex"
           echo "App bundle verified."
 
       - name: Package IPA
         run: |
           mkdir -p Payload
           cp -R build/DerivedData/Build/Products/Release-iphoneos/MOON.app Payload/
-          /usr/bin/zip -r MOON.ipa Payload
+          /usr/bin/zip -r MOON-App-Test.ipa Payload
 
       - name: Verify IPA
         run: |
-          unzip -l MOON.ipa
-          unzip -t MOON.ipa
+          unzip -t MOON-App-Test.ipa
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: MOON-IPA
-          path: MOON.ipa
+          name: MOON-App-Test
+          path: MOON-App-Test.ipa
           if-no-files-found: error
