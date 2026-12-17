@@ -32,6 +32,13 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
+      - name: Verify app bundle
+        run: |
+          APP="build/DerivedData/Build/Products/Release-iphoneos/MOON.app"
+          test -d "$APP"
+          test -f "$APP/Info.plist"
+          echo "App bundle verified."
+
       - name: Package IPA
         run: |
           mkdir -p Payload
