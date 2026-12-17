@@ -32,6 +32,11 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
+      - name: Inspect Widget Info.plist
+        run: |
+          echo "===== WIDGET INFO.PLIST ====="
+          plutil -p build/DerivedData/Build/Products/Release-iphoneos/MOON.app/PlugIns/MOONWidget.appex/Info.plist
+
       - name: Package IPA
         run: |
           mkdir -p Payload
