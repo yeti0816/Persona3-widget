@@ -1,5 +1,5 @@
 
-name: Build MOON iOS
+name: Build MOON ios
 
 on:
   workflow_dispatch:
@@ -60,6 +60,17 @@ jobs:
           echo "===== EXTENSION INFO ====="
           plutil -p "$EXT/Info.plist"
 
+      - name: Inspect bundle versions
+        run: |
+          APP="build/DerivedData/Build/Products/Release-iphoneos/MOON.app"
+          EXT="$APP/PlugIns/MOONWidget.appex"
+
+          echo "===== APP INFO ====="
+          plutil -p "$APP/Info.plist"
+
+          echo "===== WIDGET INFO ====="
+          plutil -p "$EXT/Info.plist"
+
       - name: Package IPA
         run: |
           mkdir -p Payload
@@ -67,7 +78,8 @@ jobs:
           /usr/bin/zip -r MOON.ipa Payload
 
       - name: Verify IPA
-        run: unzip -t MOON.ipa
+        run: |
+          unzip -t MOON.ipa
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
