@@ -1,5 +1,5 @@
 
-name: Build FULLMOON App
+name: Build MOON ios
 
 on:
   workflow_dispatch:
@@ -36,15 +36,15 @@ jobs:
         run: |
           mkdir -p Payload
           cp -R build/DerivedData/Build/Products/Release-iphoneos/MOON.app Payload/
-          /usr/bin/zip -r FULLMOON.ipa Payload
+          /usr/bin/zip -r MOON.ipa Payload
 
       - name: Verify IPA
         run: |
-          unzip -t FULLMOON.ipa
+          unzip -t MOON.ipa
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: FULLMOON
-          path: FULLMOON.ipa
+          name: MOON
+          path: MOON.ipa
           if-no-files-found: error
