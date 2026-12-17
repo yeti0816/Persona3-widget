@@ -1,5 +1,5 @@
 
-name: Build MOON ios
+name: Build MOON iOS
 
 on:
   workflow_dispatch:
@@ -32,10 +32,33 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
-      - name: Inspect Widget Info.plist
+      - name: Inspect app and extension signing
         run: |
-          echo "===== WIDGET INFO.PLIST ====="
-          plutil -p build/DerivedData/Build/Products/Release-iphoneos/MOON.app/PlugIns/MOONWidget.appex/Info.plist
+          APP="build/DerivedData/Build/Products/Release-iphoneos/MOON.app"
+          EXT="$APP/PlugIns/MOONWidget.appex"
+
+          echo "===== APP ====="
+          /usr/bin/codesign -dv "$APP" 2>&1 || true
+
+          echo "===== WIDGET EXTENSION ====="
+          /usr/bin/codesign -dv "$EXT" 2>&1 || true
+
+          echo "===== APP PROVISIONING PROFILE ====="
+          if [ -f "$APP/embedded.mobileprovision" ]; then
+            echo "APP PROFILE EXISTS"
+          else
+            echo "APP PROFILE MISSING"
+          fi
+
+          echo "===== WIDGET PROVISIONING PROFILE ====="
+          if [ -f "$EXT/embedded.mobileprovision" ]; then
+            echo "WIDGET PROFILE EXISTS"
+          else
+            echo "WIDGET PROFILE MISSING"
+          fi
+
+          echo "===== EXTENSION INFO ====="
+          plutil -p "$EXT/Info.plist"
 
       - name: Package IPA
         run: |
@@ -44,8 +67,7 @@ jobs:
           /usr/bin/zip -r MOON.ipa Payload
 
       - name: Verify IPA
-        run: |
-          unzip -t MOON.ipa
+        run: unzip -t MOON.ipa
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
