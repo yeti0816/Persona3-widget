@@ -32,7 +32,10 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.moon.widget
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: MOON Widget
-        INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier: com.apple.widgetkit-extension
         SWIFT_VERSION: 5.0
         TARGETED_DEVICE_FAMILY: "1,2"
         SKIP_INSTALL: YES
+    info:
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
