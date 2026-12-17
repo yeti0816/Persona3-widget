@@ -19,20 +19,3 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: MOON
         SWIFT_VERSION: 5.0
         TARGETED_DEVICE_FAMILY: "1,2"
-    dependencies:
-      - target: MOONWidget
-
-  MOONWidget:
-    type: app-extension
-    platform: iOS
-    sources:
-      - path: MOONWidget
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.moon.widget
-        GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: MOON Widget
-        INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier: com.apple.widgetkit-extension
-        SWIFT_VERSION: 5.0
-        TARGETED_DEVICE_FAMILY: "1,2"
-        SKIP_INSTALL: YES
